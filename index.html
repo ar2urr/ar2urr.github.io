@@ -135,6 +135,7 @@ kbd{font:500 .72rem var(--mono);border:1px solid var(--rule);border-radius:6px;p
 .total .ibtn{margin-top:12px}
 .ged figcaption{padding:14px 20px 18px;border-top:1px solid var(--rule);font-size:var(--s1);color:var(--soft);line-height:1.6}
 .ged figcaption b{color:var(--fg);font-weight:500}
+.ged figcaption a{color:var(--fg)}
 @media (max-width:520px){.ged-foot{grid-template-columns:1fr}.total{text-align:left;display:flex;align-items:end;gap:16px}.total .ibtn{margin:0 0 4px auto}}
 
 /* ---------- Sections ---------- */
@@ -396,7 +397,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
             </button>
           </div>
         </div>
-        <figcaption id="ged-cap"><b>The same four edits, priced two ways.</b> My final-year project measured how edit costs change which malware variants look alike. The structural weights here are illustrative. In the full pipeline, normalisation collapses padding blocks like C entirely, so this pair scores 0, which is how renaming, dead-code and no-op obfuscations all came out at exactly 0.</figcaption>
+        <figcaption id="ged-cap"><b>The same four edits, priced two ways.</b> My final-year project measured how edit costs change which malware variants look alike. The structural weights here are illustrative. In the full pipeline, normalisation collapses padding blocks like C entirely, so this pair scores 0, which is how renaming, dead-code and no-op obfuscations all came out at exactly 0. <a class="ul" href="ged/">Run it on real programs</a>.</figcaption>
       </figure>
     </div>
   </div>
@@ -495,6 +496,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           </div></div>
         </div>
         <div class="links">
+          <a class="ul" href="ged/">Try the interactive demo</a>
           <a class="ul" href="https://github.com/ar2urr/project-showcase">Code on GitHub</a>
           <a class="ul" href="fyp-report.pdf">Read the report (PDF)</a>
         </div>
@@ -898,6 +900,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
     { label: 'Experience and education', hint: 'Section', run: function(){ go('experience'); } },
     { label: 'Selected work', hint: 'Section', run: function(){ go('projects'); } },
     { label: 'Edit-distance explorer', hint: 'Demo', run: function(){ go('top'); } },
+    { label: 'Compare two programs (GED demo)', hint: 'Demo', run: function(){ location.href = 'ged/'; } },
     { label: 'Skills', hint: 'Section', run: function(){ go('skills'); } },
     { label: 'Contact', hint: 'Section', run: function(){ go('contact'); } },
     { label: 'Copy email address', hint: 'Action', run: copyEmail },
