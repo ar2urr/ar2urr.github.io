@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Artur Istratov</title>
-<meta name="description" content="Artur Istratov. Machine learning and security engineering: malware analysis, graph similarity, applied ML.">
+<meta name="description" content="Artur Istratov. Machine learning and security engineering: malware analysis, graph similarity, NLP, search-based game agents and applied ML.">
 <script>
   document.documentElement.classList.add('js');
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -319,7 +319,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
 
     <div class="hero-grid">
       <div data-load style="--d:700ms">
-        <p class="lede">I work on malware analysis, graph similarity and applied ML. Currently an MSc AI student at Queen Mary University of London, with a <strong>first-class BSc in Computer Science</strong> and security engineering experience in Ukraine’s energy sector.</p>
+        <p class="lede">I work on malware analysis, graph similarity and applied ML, most recently NLP and search-based game agents. Currently an MSc AI student at Queen Mary University of London, with a <strong>first-class BSc in Computer Science</strong> and security engineering experience in Ukraine’s energy sector.</p>
         <div class="actions">
           <a class="btn primary mag" href="cv.pdf">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg>Download CV</a>
@@ -502,12 +502,58 @@ dialog.k[open]{animation:kin .45s var(--ease)}
 
       <ul class="index" data-reveal>
         <li>
+          <button class="row" type="button" aria-expanded="false" aria-controls="p-author">
+            <span class="state">Complete</span><h3>Authorship attribution across 100 bloggers</h3><span class="stack">Stylometry, linear SVM, NLTK</span><span class="pm" aria-hidden="true"></span>
+          </button>
+          <div class="xpanel" id="p-author"><div class="xin"><div>
+            <p>Given a blog post and 100 candidate authors, rank who most likely wrote it, with only 30 known posts per author. I built six stylometric feature blocks: character, word and part-of-speech n-grams, function words, style statistics, and the output of a separate age-and-gender classifier. Each block is normalised and weighted so that 60,000 sparse n-gram columns don’t drown out a handful of dense ones. A search over 1,944 weightings picked the mix, and a linear SVM ranks the authors.</p>
+            <p class="result">The right author comes first for 74.9% of held-out posts, where chance is 1%. It is in the top five 86.5% of the time, with a mean reciprocal rank of 0.80.</p>
+            <p>Most misses are short posts with narrow score margins: accuracy rises from 27% on the least confident fifth to 100% on the most confident. Three of the four authors the model never identified turned out to share the same posts in the data.</p>
+            <div class="tagrow"><span class="tag">NLP</span><span class="tag">Stylometry</span><span class="tag">scikit-learn</span><span class="tag">NLTK</span></div>
+          </div></div></div>
+        </li>
+        <li>
+          <button class="row" type="button" aria-expanded="false" aria-controls="p-vision">
+            <span class="state">Complete</span><h3>From pixels to plans: zero-shot image naming for a robot planner</h3><span class="stack">PyTorch, contrastive learning, planning</span><span class="pm" aria-hidden="true"></span>
+          </button>
+          <div class="xpanel" id="p-vision"><div class="xin"><div>
+            <p>A pipeline that looks at an image, names it and plans what a one-armed robot should do with it. Word vectors are trained from scratch with skip-gram on 200,000 Visual Genome descriptions. A projection head on a frozen MobileNetV3-small, trained with symmetric InfoNCE, maps images into the same space, so any word in the 3,000-word vocabulary can serve as a label. A uniform-cost search planner then acts on the name, so the robot puts the camera down before it picks up the apple.</p>
+            <p class="result">65.3% exact-class and 79.6% superclass accuracy on the 10,000 CIFAR-100 test images, with the right word in the top five 87.7% of the time.</p>
+            <p>The weak spot is open vocabulary. On 20 classes held out from training, accuracy fell from 41.7% to 2.3% once all 3,049 words competed. The planner found optimal plans for all 32 reachable words, but only 15 of 24 image-driven plans were about the right object.</p>
+            <div class="tagrow"><span class="tag">PyTorch</span><span class="tag">Word embeddings</span><span class="tag">InfoNCE</span><span class="tag">Search and planning</span></div>
+          </div></div></div>
+        </li>
+        <li>
+          <button class="row" type="button" aria-expanded="false" aria-controls="p-sushi">
+            <span class="state">Complete</span><h3>Monte Carlo tree search agent for multiplayer card games</h3><span class="stack">Java, MCTS, JUnit</span><span class="pm" aria-hidden="true"></span>
+          </button>
+          <div class="xpanel" id="p-sushi"><div class="xin"><div>
+            <p>An agent for the card game Sushi Go, built on the TAG tabletop-games framework. It extends the framework’s basic MCTS player with search fixes and a hand-built evaluation heuristic, and offers Paranoid or MaxN opponent models for three- and four-player games.</p>
+            <p class="result">Against baseline lineups it takes a 75.1% win share in three-player games and 58.9% in four-player games, where the controls get 32.6% and 26.4%.</p>
+            <p>The numbers come from a 16,128-game study with balanced seating, an ablation that removes each heuristic feature in turn, and bootstrap 95% intervals. A further 2,016 new games confirmed them. The heuristic accounts for most of the gain, and MaxN added no consistent improvement. 47 Java tests and 7 Python tests cover the search, scoring and analysis code.</p>
+            <div class="tagrow"><span class="tag">Java</span><span class="tag">Monte Carlo tree search</span><span class="tag">Game AI</span><span class="tag">Experiment design</span></div>
+            <a class="ul" href="https://github.com/ar2urr/sushi-go-mcts">Code on GitHub</a>
+          </div></div></div>
+        </li>
+        <li>
+          <button class="row" type="button" aria-expanded="false" aria-controls="p-fashion">
+            <span class="state">Complete</span><h3>What do models actually learn from Fashion-MNIST?</h3><span class="stack">PyTorch, scikit-learn, clustering</span><span class="pm" aria-hidden="true"></span>
+          </button>
+          <div class="xpanel" id="p-fashion"><div class="xin"><div>
+            <p>A controlled comparison of logistic regression, decision trees, MLPs and k-means clustering that asks which structure in the images each model exploits. Every run is logged in an experiment register with its seeds and settings. The final test plan was frozen and hash-checked before the test set was touched, so no setting was tuned on test data.</p>
+            <p class="result">The MLP reached 85.8% test accuracy, against 83.4% for logistic regression. Clustering on its learned features instead of raw pixels raised agreement with the true classes (ARI) from 0.34 to 0.56.</p>
+            <p>Shirts were the hardest class for every model, at 61.7% recall at best, and were mostly confused with T-shirts, pullovers and coats. Dropout lowered cross-entropy at every seed but moved accuracy by less than the seed-to-seed noise.</p>
+            <div class="tagrow"><span class="tag">PyTorch</span><span class="tag">scikit-learn</span><span class="tag">k-means</span><span class="tag">Reproducibility</span></div>
+          </div></div></div>
+        </li>
+        <li>
           <button class="row" type="button" aria-expanded="false" aria-controls="p-golf">
-            <span class="state">In progress</span><h3>Golf club recommender and swing analyser</h3><span class="stack">XGBoost, Bayesian inference, MediaPipe</span><span class="pm" aria-hidden="true"></span>
+            <span class="state">In progress</span><h3>Golf Caddy: club recommender and handicap tracker</h3><span class="stack">Python, SQLite, XGBoost next</span><span class="pm" aria-hidden="true"></span>
           </button>
           <div class="xpanel" id="p-golf"><div class="xin"><div>
-            <p>An XGBoost model recommends a club from shot conditions, then a Bayesian layer personalises it to each player’s history. A second component uses MediaPipe pose estimation to break a swing video into phases and flag faults.</p>
-            <div class="tagrow"><span class="tag">XGBoost</span><span class="tag">Bayesian inference</span><span class="tag">MediaPipe</span></div>
+            <p>A Python app that recommends a club from distance, wind, terrain and skill level, in metric or imperial units. It records rounds and practice sessions in SQLite and calculates a player’s handicap from them.</p>
+            <p>Next on the roadmap: replace the rules with a model that learns from each player’s shot history (XGBoost with a Bayesian personalisation layer), then add swing feedback from video using MediaPipe pose estimation.</p>
+            <div class="tagrow"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">XGBoost</span><span class="tag">MediaPipe</span></div>
             <a class="ul" href="https://github.com/ar2urr/project-showcase">Follow progress</a>
           </div></div></div>
         </li>
@@ -557,8 +603,10 @@ dialog.k[open]{animation:kin .45s var(--ease)}
     <div class="rail"><h2>Skills</h2></div>
     <div class="content">
       <div class="skills" data-reveal>
-        <div><h3>Machine learning</h3><p>XGBoost and gradient boosting, neural networks, PyTorch, Bayesian networks, PCA, pandas, NumPy, data mining</p></div>
-        <div><h3>Graph algorithms</h3><p>Graph edit distance, A* and Dijkstra search, Hungarian assignment, dominator and SCC analysis, NetworkX</p></div>
+        <div><h3>Machine learning</h3><p>PyTorch, scikit-learn, XGBoost and gradient boosting, neural networks, contrastive learning (InfoNCE), k-means and hierarchical clustering, Bayesian networks, PCA, pandas, NumPy</p></div>
+        <div><h3>Natural language processing</h3><p>Stylometry and authorship attribution, TF-IDF, character, word and part-of-speech n-grams, skip-gram word embeddings, NLTK</p></div>
+        <div><h3>Search, planning and graphs</h3><p>Monte Carlo tree search (Paranoid and MaxN), A*, Dijkstra and uniform-cost search, PDDL planning, graph edit distance, Hungarian assignment, NetworkX</p></div>
+        <div><h3>Experiment design</h3><p>Seeded and logged experiment registers, frozen hash-checked test plans, ablation studies, bootstrap confidence intervals, JUnit and unittest suites</p></div>
         <div><h3>Security</h3><p>Malware and vulnerability analysis, memory-corruption exploits in C, web vulnerabilities (XSS, SQL injection), Linux access controls and privilege escalation, network analysis (Nmap, Wireshark)</p></div>
         <div><h3>Programming languages</h3><p>Python, Java, SQL, HTML/CSS, React</p></div>
         <div><h3>Data and cloud</h3><p>Apache Spark, PySpark, GraphFrames, Spark streaming, AWS S3, Git, Linux</p></div>
