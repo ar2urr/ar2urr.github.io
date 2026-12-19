@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Artur Istratov</title>
 <meta name="description" content="Artur Istratov. Machine learning and security engineering: malware analysis, graph similarity, NLP, search-based game agents and applied ML.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Artur Istratov">
+<meta property="og:title" content="Artur Istratov: machine learning for systems under attack">
+<meta property="og:description" content="Machine learning and security engineering: malware analysis, graph similarity, NLP, search-based game agents and applied ML.">
+<meta property="og:url" content="https://ar2urr.github.io/">
+<meta property="og:image" content="https://ar2urr.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Machine learning for systems under attack. Beside the headline, two small control-flow graphs that differ by one inserted block, at an edit distance of 4.">
+<meta name="twitter:card" content="summary_large_image">
 <script>
   document.documentElement.classList.add('js');
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -397,7 +407,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
             </button>
           </div>
         </div>
-        <figcaption id="ged-cap"><b>The same four edits, priced two ways.</b> My final-year project measured how edit costs change which malware variants look alike. The structural weights here are illustrative. In the full pipeline, normalisation collapses padding blocks like C entirely, so this pair scores 0, which is how renaming, dead-code and no-op obfuscations all came out at exactly 0. <a class="ul" href="ged/">Run it on real programs</a>.</figcaption>
+        <figcaption id="ged-cap"><b>The same four edits, priced two ways.</b> My final-year project measured how edit costs change which malware variants look alike. The structural weights here are illustrative. Collapsing linear chains would fold C into A and score this pair 0. The real renaming, dead-code, no-op and expression-splitting samples scored 0 even without it, because they change the instructions inside blocks, not the blocks themselves. <a class="ul" href="ged/">Run it on real programs</a>.</figcaption>
       </figure>
     </div>
   </div>
@@ -479,17 +489,17 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           <div><dt>Accuracy</dt><dd data-count="82">82%</dd></div>
           <div><dt>Precision</dt><dd data-count="89">89%</dd></div>
           <div><dt>Recall</dt><dd data-count="89">89%</dd></div>
-          <div><dt>Mean distance increase under role-weighted costs</dt><dd data-count="54" data-prefix="+">+54%</dd></div>
+          <div><dt>Mean distance increase under role-weighted costs, variant to original</dt><dd data-count="54" data-prefix="+">+54%</dd></div>
         </dl>
         <div class="cols">
           <div><h4>Problem</h4><p>Malware authors make small structural edits so variants slip past signature matching. Graph edit distance can see through that, but results depend heavily on how each edit is priced.</p></div>
           <div><h4>Approach</h4><p>A from-scratch Python pipeline that builds block-level CFGs from bytecode, normalises them, and computes exact GED under a uniform and a role-weighted cost model.</p></div>
-          <div><h4>Result</h4><p>9 of 11 comparisons classified correctly. Every topology-preserving obfuscation scored exactly 0. Role-weighted costs raised distances by 54% on average without changing a single verdict.</p></div>
+          <div><h4>Result</h4><p>9 of 11 comparisons classified correctly. Every topology-preserving obfuscation scored exactly 0. Measured from each variant back to the original, role-weighted costs raised distances by 54% on average without changing a single verdict. In the other direction they fell by about 18%, because insertions are half price.</p></div>
         </div>
         <div>
           <button class="xbtn" type="button" aria-expanded="false" aria-controls="fyp-detail"><span class="pm" aria-hidden="true"></span>Technical detail</button>
           <div class="xpanel" id="fyp-detail"><div class="xin">
-            <p>Normalisation makes graphs from different compilations comparable before any distance is computed. Each block gets a structural role (entry, branch, merge, exit or linear), linear chains are collapsed, and nodes are relabelled in canonical breadth-first order. Chain collapsing is what takes no-op insertion and expression splitting down to a distance of exactly 0.</p>
+            <p>Normalisation makes graphs from different compilations comparable before any distance is computed. Each block gets a structural role (entry, branch, merge, exit or linear). An optional canonical form also collapses linear chains and relabels nodes in breadth-first order; the results above use roles alone. Renaming, dead code, no-op insertion and expression splitting score exactly 0 either way, because they change the instructions inside blocks but not the blocks or the jumps between them.</p>
             <p>Exact GED is NP-hard, so the search runs A* with a Hungarian-assignment lower bound, tightened by out-degree imbalance, against Dijkstra as the uninformed baseline. Both run in parallel threads and their results are asserted equal. A* pruned up to 86.6% of states but lost 83% of the races, because the per-state Hungarian cost dominates on graphs this small.</p>
             <p>The role-weighted model prices branch nodes at 2.5, entry 2.0, merge 1.5, exit 1.2 and linear 1.0, jump edges at 2.0 and fallthroughs at 1.0, and halves every insertion, since obfuscation mostly adds structure rather than removing it. Distances are size-normalised before a 0.75 variant threshold is applied.</p>
             <p>The main limitation is scale: twelve hand-built samples from one baseline function, with the threshold calibrated on the same data. The natural next step is a real corpus such as MalNet-Graph.</p>
