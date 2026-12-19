@@ -60,7 +60,6 @@ button{font:inherit;color:inherit}
 .ul:hover{background-size:0 1px;background-position:100% 100%}
 
 /* Placeholder marker: delete the class once filled in */
-.todo{background:var(--tint);border-bottom:1px dashed var(--soft);padding:0 .2em;font-style:normal}
 
 /* ---------- Nav ---------- */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px)}
@@ -184,7 +183,7 @@ section.block>.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4
 /* Expander (motion shows what opened) */
 .xpanel{display:grid;grid-template-rows:1fr}
 .js .xpanel{grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
-.js [aria-expanded="true"]+.xpanel{grid-template-rows:1fr}
+.js [aria-expanded="true"]~.xpanel{grid-template-rows:1fr}
 .xin{overflow:hidden;min-height:0}
 .pm{position:relative;width:12px;height:12px;flex:none}
 .pm::before,.pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .5s var(--ease)}
@@ -211,7 +210,6 @@ section.block>.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4
 .stats dd{margin:0;font:500 var(--s5)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .stats dt{font-size:var(--s1);opacity:.6;line-height:1.4;max-width:22ch}
 @media (max-width:780px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.feature .todo{background:transparent;border-bottom-color:currentColor}
 .feature .xbtn{display:flex;align-items:center;gap:12px;width:100%;padding:18px 0 0;border:0;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);background:transparent;color:var(--bg);font-weight:500;font-size:var(--s2);cursor:pointer;text-align:left}
 .feature .xin p{font-size:var(--s2);max-width:68ch;opacity:.75}
 .feature .xin p:first-child{padding-top:14px}
@@ -236,6 +234,131 @@ section.block>.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4
 .index .xin a{justify-self:start}
 .index .tagrow{color:var(--soft)}
 .index .tag{font-size:.75rem;padding:3px 10px}
+
+/* Project figures: one small, real result per project, always visible */
+.spec{display:none}
+.js .spec{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:0 0 28px}
+.sp{grid-column:2;max-width:820px;min-width:0;border:1px solid var(--rule);background:var(--bg)}
+.sp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:52px;padding:10px 14px 10px 20px;border-bottom:1px solid var(--rule)}
+.sp-title{font-size:var(--s2);font-weight:500}
+.sp-body{padding:22px 20px 20px}
+.sp-cap{padding:12px 20px 14px;border-top:1px solid var(--rule);font-size:var(--s1);color:var(--soft);line-height:1.6}
+.sp-cap b,.sp b{color:var(--fg);font-weight:500}
+.sp code{font:400 .92em var(--mono)}
+.subh{font:400 var(--s1) var(--mono);color:var(--soft);margin-bottom:12px}
+.tog{display:inline-flex;border:1px solid var(--fg);border-radius:999px;padding:2px;font-size:var(--s1)}
+.tog button,.sp-btn{border:0;background:transparent;color:var(--fg);font:inherit;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background-color .3s,color .3s}
+.tog button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.sp-btn{border:1px solid var(--fg);font-size:var(--s1)}
+@media (hover:hover) and (pointer:fine){.sp-btn:hover{background:var(--fg);color:var(--bg)}}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+/* vertical bars */
+.vbars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end}
+.vbars.thin{gap:3px}
+.vb{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;min-width:0;text-align:center}
+.vb .v{font:400 var(--s1) var(--mono);padding-bottom:6px;white-space:nowrap}
+.vb i{display:block;height:calc(var(--h) * var(--bh,120px));background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 50ms)}
+.vbars.thin .vb i{transition-delay:calc(var(--i) * 18ms)}
+.vbars:not(.thin) .vb i{width:min(100%,64px);align-self:center}
+.vbars.dim .vb i{background:var(--faint)}
+.vbars.dim .vb.hi i{background:var(--fg)}
+.vb .k{font:400 .75rem var(--mono);color:var(--soft);padding-top:8px;border-top:1px solid var(--fg);white-space:nowrap;min-height:1.6em}
+.vbars.thin .vb .k{overflow:visible;text-align:left}
+.vaxis{display:flex;justify-content:space-between;margin-top:6px;font:400 .75rem var(--mono);color:var(--soft)}
+/* horizontal bars */
+.hb{display:grid;grid-template-columns:var(--lw,88px) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font:400 var(--s1) var(--mono)}
+.hb+.hb{margin-top:7px}
+.hb .l{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{position:relative;height:10px}
+.hb .t i{position:absolute;top:0;bottom:0;left:0;background:var(--faint);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease),width .5s var(--ease),background-color .3s;transition-delay:calc(var(--i) * 45ms),0s,0s}
+.hb.hi .t i{background:var(--fg)}
+.hb.hi .l{color:var(--fg)}
+.hb .v{text-align:right}
+.spec.in .vb i,.spec.in .hb .t i{transform:none}
+/* dot grids */
+.vis{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:32px;align-items:start}
+.vis-g p{margin-top:10px;font-size:var(--s1);color:var(--soft)}
+.dots{display:grid;grid-template-columns:repeat(10,9px);gap:4px}
+.dots i,.legend i{width:9px;height:9px;border-radius:50%;border:1px solid var(--fg);opacity:0;transition:opacity .4s;transition-delay:calc(var(--i) * 6ms)}
+.spec.in .dots i{opacity:1}
+.dots i.r,.legend i.r{background:var(--fg)}
+.dots i.o,.legend i.o{background:var(--faint);border-color:var(--faint)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:var(--s1);color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;opacity:1}
+.kv{display:grid;gap:14px}
+.kv dd{margin:0;font-size:var(--s4);letter-spacing:-.02em;line-height:1.1}
+.kv dt{font-size:var(--s1);color:var(--soft);margin-top:2px}
+.kv div{display:flex;flex-direction:column-reverse}
+/* intervals */
+.ci{position:relative}
+.ci-row{display:grid;grid-template-columns:132px minmax(0,1fr) 3.4em;gap:12px;align-items:center;height:34px;font:400 var(--s1) var(--mono)}
+.ci-row .l{color:var(--soft);white-space:nowrap}
+.ci-row.hi .l{color:var(--fg)}
+.ci-row .v{text-align:right}
+.ci-tr{position:relative;height:100%}
+.ci-tr::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--rule)}
+.ci-bar,.ci-dot{position:absolute;top:50%;transition:left .7s var(--ease),width .7s var(--ease)}
+.ci-bar{height:2px;margin-top:-1px;background:var(--fg)}
+.ci-dot{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--bg);border:1.5px solid var(--fg)}
+.ci-row.hi .ci-dot{background:var(--fg)}
+.ci-axis{height:22px;align-items:start}
+.ci-axis .ci-tr::before{display:none}
+.ci-axis span span{position:absolute;transform:translateX(-50%);font-size:.6875rem;color:var(--soft)}
+.ci-axis span span:first-child{transform:none}
+.ci-axis span span:last-child{transform:translateX(-100%)}
+.ci-over{position:absolute;top:0;bottom:22px;left:144px;right:calc(3.4em + 12px);pointer-events:none}
+.ci-ref{position:absolute;top:0;bottom:0;border-left:1px dashed var(--soft);transition:left .7s var(--ease)}
+.ci-ref span{position:absolute;bottom:100%;left:6px;font:400 .6875rem var(--mono);color:var(--soft);white-space:nowrap}
+.ci{padding-top:14px}
+/* image tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tiles figure{margin:0}
+.tiles img{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;background:#000}
+.tiles figcaption{margin-top:5px;font:400 .6875rem var(--mono);color:var(--soft);white-space:nowrap}
+/* roadmap */
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.road li{position:relative;padding-top:26px}
+.road li::before{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border:1px solid var(--fg);border-radius:50%;background:var(--bg);z-index:1}
+.road li::after{content:"";position:absolute;top:6px;left:12px;right:-20px;border-top:1px dashed var(--faint)}
+.road li:last-child::after{display:none}
+.road li.done::before{background:var(--fg)}
+.road li.done::after{border-top:1px solid var(--fg)}
+.road b{display:block;font-size:var(--s2);line-height:1.4}
+.road span{display:block;margin-top:6px;font:400 var(--s1) var(--mono);color:var(--soft)}
+/* bayesian network */
+.bn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.bn-q{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;font-size:var(--s1)}
+.bn-q+.bn-q{margin-top:8px}
+.bn-q .l{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{border:1px solid var(--rule);background:transparent;color:var(--fg);border-radius:999px;padding:3px 10px;font:inherit;font-size:.75rem;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+@media (hover:hover) and (pointer:fine){.chips button:hover{border-color:var(--fg)}}
+.chips button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.bn-out .hb{--lw:96px}
+.bn-out .hbars+.hbars{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+/* heatmap */
+.hm{display:grid;grid-template-columns:28px repeat(4,minmax(0,44px));grid-auto-rows:minmax(0,44px);gap:3px;font:400 .75rem var(--mono)}
+.hm span{display:grid;place-items:center;color:var(--soft)}
+.hm .c{color:var(--fg);background:color-mix(in srgb,var(--fg) var(--p),var(--bg));aspect-ratio:1}
+.hm .c.d{color:var(--bg)}
+/* stack overflow */
+.bo-in{display:grid;gap:8px;font-size:var(--s1);color:var(--soft)}
+.bo-in input{font:400 1rem var(--mono);color:var(--fg);background:transparent;border:1px solid var(--fg);border-radius:8px;padding:9px 12px;width:100%;max-width:440px;outline:0}
+.bo-in input:focus-visible{box-shadow:0 0 0 3px var(--rule)}
+.mem{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-top:18px}
+.mem+.memlab+.mem{margin-top:10px}
+.mem span{display:grid;place-items:center;aspect-ratio:1;min-width:0;border:1px solid var(--rule);font:400 .6875rem var(--mono);color:var(--faint);overflow:hidden;transition:background-color .2s,color .2s,border-color .2s}
+.mem span.w{color:var(--fg);border-color:var(--fg)}
+.mem span.x{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.mem span.z{color:var(--soft);border-style:dashed;border-color:var(--soft)}
+.mem span.z.x{color:var(--bg);border-style:solid}
+.memlab{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:6px;font:400 .6875rem var(--mono);color:var(--soft)}
+.memlab span{border-top:1px solid var(--soft);padding-top:4px}
+.memlab .full{grid-column:1 / -1}
+.bo-st{margin-top:16px;font-size:var(--s2);color:var(--soft);min-height:3.2em}
+@media (max-width:760px){.two,.bn,.vis{grid-template-columns:minmax(0,1fr)}.vis{grid-template-columns:auto auto}.vis .kv{grid-column:1 / -1}}
+@media (max-width:700px){.js .spec{grid-template-columns:minmax(0,1fr)}.sp{grid-column:1}.sp-body{padding:18px 14px 16px}.sp-cap{padding:12px 14px 14px}.sp-head{padding:10px 10px 10px 14px}.road{grid-template-columns:1fr;gap:16px}.road li{padding:0 0 0 24px}.road li::after{top:12px;left:5px;right:auto;bottom:-16px;border-top:0;border-left:1px dashed var(--faint)}.road li.done::after{border-top:0;border-left:1px solid var(--fg)}.ci-row{grid-template-columns:84px minmax(0,1fr) 3.2em;gap:8px}.ci-over{left:92px;right:calc(3.2em + 8px)}.ci-row .l{font-size:.6875rem;white-space:normal;line-height:1.25}.ci-axis span span:nth-child(2),.ci-axis span span:nth-child(4){display:none}.bn-q{grid-template-columns:1fr}.hm{grid-template-columns:24px repeat(4,minmax(0,40px));grid-auto-rows:minmax(0,40px)}}
 @media (max-width:700px){.row{grid-template-columns:minmax(0,1fr) 12px;gap:6px 16px}.row .state{grid-column:1}.row h3{grid-column:1}.row .stack{grid-column:1}.row .pm{grid-column:2;grid-row:1 / span 3}.index .xin{grid-template-columns:1fr}.index .xin>div{grid-column:1}}
 
 /* Skills */
@@ -289,6 +412,9 @@ dialog.k[open]{animation:kin .45s var(--ease)}
   .status i::after,.pipeline span{animation:none}
   .pipeline span{opacity:1}
   .draw,#g2-c,.xpanel{transition:none!important}
+  .vb i,.hb .t i,.dots i,.ci-bar,.ci-dot,.ci-ref{transition:none!important}
+  .vb i,.hb .t i{transform:none!important}
+  .dots i{opacity:1!important}
 }
 </style>
 </head>
@@ -322,7 +448,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
 <header class="hero">
   <div class="wrap">
     <div class="hero-meta" data-load style="--d:100ms">
-      <p class="status"><i aria-hidden="true"></i>Available for roles from <span class="todo">September 2027</span></p>
+      <p class="status"><i aria-hidden="true"></i>Available for roles from September 2027</p>
       <p class="clock"><span id="clock">--:--</span> in London</p>
     </div>
 
@@ -494,7 +620,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
         <div class="cols">
           <div><h4>Problem</h4><p>Malware authors make small structural edits so variants slip past signature matching. Graph edit distance can see through that, but results depend heavily on how each edit is priced.</p></div>
           <div><h4>Approach</h4><p>A from-scratch Python pipeline that builds block-level CFGs from bytecode, normalises them, and computes exact GED under a uniform and a role-weighted cost model.</p></div>
-          <div><h4>Result</h4><p>9 of 11 comparisons classified correctly. Every topology-preserving obfuscation scored exactly 0. Measured from each variant back to the original, role-weighted costs raised distances by 54% on average without changing a single verdict. In the other direction they fell by about 18%, because insertions are half price.</p></div>
+          <div><h4>Result</h4><p>9 of 11 comparisons classified correctly, and every topology-preserving obfuscation scored exactly 0. Role-weighted costs changed no verdicts: distances rose 54% from variant to original and fell 18% the other way.</p></div>
         </div>
         <div>
           <button class="xbtn" type="button" aria-expanded="false" aria-controls="fyp-detail"><span class="pm" aria-hidden="true"></span>Technical detail</button>
@@ -517,6 +643,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           <button class="row" type="button" aria-expanded="false" aria-controls="p-author">
             <span class="state">Complete</span><h3>Authorship attribution across 100 bloggers</h3><span class="stack">Stylometry, linear SVM, NLTK</span><span class="pm" aria-hidden="true"></span>
           </button>
+          <div class="spec" data-spec="author"></div>
           <div class="xpanel" id="p-author"><div class="xin"><div>
             <p>Given a blog post and 100 candidate authors, rank who most likely wrote it, with only 30 known posts per author. I built six stylometric feature blocks: character, word and part-of-speech n-grams, function words, style statistics, and the output of a separate age-and-gender classifier. Each block is normalised and weighted so that 60,000 sparse n-gram columns don’t drown out a handful of dense ones. A search over 1,944 weightings picked the mix, and a linear SVM ranks the authors.</p>
             <p class="result">The right author comes first for 74.9% of held-out posts, where chance is 1%. It is in the top five 86.5% of the time, with a mean reciprocal rank of 0.80.</p>
@@ -528,6 +655,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           <button class="row" type="button" aria-expanded="false" aria-controls="p-vision">
             <span class="state">Complete</span><h3>From pixels to plans: zero-shot image naming for a robot planner</h3><span class="stack">PyTorch, contrastive learning, planning</span><span class="pm" aria-hidden="true"></span>
           </button>
+          <div class="spec" data-spec="vision"></div>
           <div class="xpanel" id="p-vision"><div class="xin"><div>
             <p>A pipeline that looks at an image, names it and plans what a one-armed robot should do with it. Word vectors are trained from scratch with skip-gram on 200,000 Visual Genome descriptions. A projection head on a frozen MobileNetV3-small, trained with symmetric InfoNCE, maps images into the same space, so any word in the 3,000-word vocabulary can serve as a label. A uniform-cost search planner then acts on the name, so the robot puts the camera down before it picks up the apple.</p>
             <p class="result">65.3% exact-class and 79.6% superclass accuracy on the 10,000 CIFAR-100 test images, with the right word in the top five 87.7% of the time.</p>
@@ -539,6 +667,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           <button class="row" type="button" aria-expanded="false" aria-controls="p-sushi">
             <span class="state">Complete</span><h3>Monte Carlo tree search agent for multiplayer card games</h3><span class="stack">Java, MCTS, JUnit</span><span class="pm" aria-hidden="true"></span>
           </button>
+          <div class="spec" data-spec="sushi"></div>
           <div class="xpanel" id="p-sushi"><div class="xin"><div>
             <p>An agent for the card game Sushi Go, built on the TAG tabletop-games framework. It extends the framework’s basic MCTS player with search fixes and a hand-built evaluation heuristic, and offers Paranoid or MaxN opponent models for three- and four-player games.</p>
             <p class="result">Against baseline lineups it takes a 75.1% win share in three-player games and 58.9% in four-player games, where the controls get 32.6% and 26.4%.</p>
@@ -551,10 +680,11 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           <button class="row" type="button" aria-expanded="false" aria-controls="p-fashion">
             <span class="state">Complete</span><h3>What do models actually learn from Fashion-MNIST?</h3><span class="stack">PyTorch, scikit-learn, clustering</span><span class="pm" aria-hidden="true"></span>
           </button>
+          <div class="spec" data-spec="fashion"></div>
           <div class="xpanel" id="p-fashion"><div class="xin"><div>
             <p>A controlled comparison of logistic regression, decision trees, MLPs and k-means clustering that asks which structure in the images each model exploits. Every run is logged in an experiment register with its seeds and settings. The final test plan was frozen and hash-checked before the test set was touched, so no setting was tuned on test data.</p>
             <p class="result">The MLP reached 85.8% test accuracy, against 83.4% for logistic regression. Clustering on its learned features instead of raw pixels raised agreement with the true classes (ARI) from 0.34 to 0.56.</p>
-            <p>Shirts were the hardest class for every model, at 61.7% recall at best, and were mostly confused with T-shirts, pullovers and coats. Dropout lowered cross-entropy at every seed but moved accuracy by less than the seed-to-seed noise.</p>
+            <p>Shirts were the hardest class for every model. The final network recognised 61.7% of them and mistook most of the rest for T-shirts, coats and pullovers. Dropout lowered cross-entropy at every seed but moved accuracy by less than the seed-to-seed noise.</p>
             <div class="tagrow"><span class="tag">PyTorch</span><span class="tag">scikit-learn</span><span class="tag">k-means</span><span class="tag">Reproducibility</span></div>
           </div></div></div>
         </li>
@@ -562,6 +692,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           <button class="row" type="button" aria-expanded="false" aria-controls="p-golf">
             <span class="state">In progress</span><h3>Golf Caddy: club recommender and handicap tracker</h3><span class="stack">Python, SQLite, XGBoost next</span><span class="pm" aria-hidden="true"></span>
           </button>
+          <div class="spec" data-spec="golf"></div>
           <div class="xpanel" id="p-golf"><div class="xin"><div>
             <p>A Python app that recommends a club from distance, wind, terrain and skill level, in metric or imperial units. It records rounds and practice sessions in SQLite and calculates a player’s handicap from them.</p>
             <p>Next on the roadmap: replace the rules with a model that learns from each player’s shot history (XGBoost with a Bayesian personalisation layer), then add swing feedback from video using MediaPipe pose estimation.</p>
@@ -573,6 +704,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           <button class="row" type="button" aria-expanded="false" aria-controls="p-spark">
             <span class="state">Complete</span><h3>Large-scale data and graph analytics</h3><span class="stack">PySpark, GraphFrames, AWS S3</span><span class="pm" aria-hidden="true"></span>
           </button>
+          <div class="spec" data-spec="spark"></div>
           <div class="xpanel" id="p-spark"><div class="xin"><div>
             <p>Distributed Spark pipelines over large-scale GitHub data, and a graph analysis of an airline route network in GraphFrames. Built with streaming, checkpointing and fault-tolerant processing, reading from AWS S3.</p>
             <div class="tagrow"><span class="tag">Apache Spark</span><span class="tag">GraphFrames</span><span class="tag">Streaming</span><span class="tag">AWS S3</span></div>
@@ -582,6 +714,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           <button class="row" type="button" aria-expanded="false" aria-controls="p-football">
             <span class="state">Complete</span><h3>Football match prediction with Bayesian networks</h3><span class="stack">pyAgrum, decision theory</span><span class="pm" aria-hidden="true"></span>
           </button>
+          <div class="spec" data-spec="football"></div>
           <div class="xpanel" id="p-football"><div class="xin"><div>
             <p>A Bayesian network and influence diagram built in pyAgrum to predict match outcomes and reason about decisions under uncertainty, such as when the expected value of a bet turns positive.</p>
             <div class="tagrow"><span class="tag">pyAgrum</span><span class="tag">Probabilistic models</span><span class="tag">Decision theory</span></div>
@@ -591,6 +724,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           <button class="row" type="button" aria-expanded="false" aria-controls="p-cnp">
             <span class="state">Complete</span><h3>Conditional Neural Processes: latent size study</h3><span class="stack">PyTorch, meta-learning</span><span class="pm" aria-hidden="true"></span>
           </button>
+          <div class="spec" data-spec="cnp"></div>
           <div class="xpanel" id="p-cnp"><div class="xin"><div>
             <p>Trained encoder-decoder CNPs with latent sizes of 2, 4 and 8. The 4-dimensional model gave the lowest MSE, and PCA showed the data had four independent factors, though the learned latent space was not disentangled.</p>
             <div class="tagrow"><span class="tag">PyTorch</span><span class="tag">Meta-learning</span><span class="tag">PCA</span></div>
@@ -600,6 +734,7 @@ dialog.k[open]{animation:kin .45s var(--ease)}
           <button class="row" type="button" aria-expanded="false" aria-controls="p-appsec">
             <span class="state">Complete</span><h3>Application security: memory corruption and access control</h3><span class="stack">C, Linux</span><span class="pm" aria-hidden="true"></span>
           </button>
+          <div class="spec" data-spec="appsec"></div>
           <div class="xpanel" id="p-appsec"><div class="xin"><div>
             <p>Hands-on vulnerability analysis of C programs on Linux: buffer overflows, format-string exploits, and weaknesses in Linux access controls.</p>
             <div class="tagrow"><span class="tag">C</span><span class="tag">Linux</span><span class="tag">Exploit analysis</span></div>
@@ -780,6 +915,259 @@ dialog.k[open]{animation:kin .45s var(--ease)}
       panel.inert = !open;
     });
   });
+
+  /* Project figures. Every number below comes from the project's own saved results. */
+  (function(){
+    var specs = $$('.spec');
+    if (!specs.length) return;
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function pc(x){ return (x === 100 ? '100' : x.toFixed(1)) + '%'; }
+    function card(el, title, body, cap, tools){
+      el.innerHTML = '<div class="sp"><div class="sp-head"><p class="sp-title">' + title + '</p>' + (tools || '') + '</div>' +
+        '<div class="sp-body">' + body + '</div>' + (cap == null ? '' : '<p class="sp-cap">' + cap + '</p>') + '</div>';
+    }
+    function vbars(items, o){
+      return '<div class="vbars' + (o.cls ? ' ' + o.cls : '') + '" role="img" aria-label="' + esc(o.label) + '"' + (o.bh ? ' style="--bh:' + o.bh + '"' : '') + '>' +
+        items.map(function(d, i){
+          return '<div class="vb' + (d.hi ? ' hi' : '') + '"' + (d.t ? ' title="' + esc(d.t) + '"' : '') + '><span class="v">' + (d.v || '') + '</span>' +
+            '<i style="--h:' + d.h.toFixed(4) + ';--i:' + i + '"></i><span class="k">' + (d.k || '') + '</span></div>';
+        }).join('') + '</div>';
+    }
+    function hbars(items, o){
+      return '<div class="hbars" role="img" aria-label="' + esc(o.label) + '"' + (o.lw ? ' style="--lw:' + o.lw + '"' : '') + '>' +
+        items.map(function(d, i){
+          return '<div class="hb' + (d.hi ? ' hi' : '') + '"><span class="l">' + d.l + '</span><span class="t"><i style="width:' +
+            (100 * d.w).toFixed(2) + '%;--i:' + i + '"></i></span><span class="v">' + d.v + '</span></div>';
+        }).join('') + '</div>';
+    }
+    function tog(name, opts, cur){
+      return '<div class="tog" role="group" aria-label="' + name + '">' + opts.map(function(p){
+        return '<button type="button" data-v="' + p[0] + '" aria-pressed="' + (p[0] === cur) + '">' + p[1] + '</button>';
+      }).join('') + '</div>';
+    }
+    function onTog(el, fn){
+      var bs = $$('.tog button', el);
+      bs.forEach(function(b){ b.addEventListener('click', function(){
+        bs.forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); fn(b.getAttribute('data-v'));
+      }); });
+    }
+    function replay(el){
+      if (!el.classList.contains('in')) return;
+      el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+    }
+    var R = {};
+
+    R.author = function(el){
+      var acc = [27.1, 55.1, 93.4, 99.1, 100];
+      card(el, 'Accuracy by confidence',
+        vbars(acc.map(function(a, i){ return { h: a / 100, v: pc(a), k: ['1st', '2nd', '3rd', '4th', '5th'][i], hi: true }; }),
+          { label: 'Share of posts attributed correctly in each fifth, from least to most confident: 27.1%, 55.1%, 93.4%, 99.1% and 100%.' }) +
+        '<div class="vaxis"><span>← least confident fifth</span><span>most confident →</span></div>',
+        'Held-out posts where the right author ranked first, split into fifths by the model’s score margin (534 posts). Overall <b>74.9%</b>, against 1% by chance.');
+    };
+
+    R.vision = function(el){
+      function grid(right, otter){
+        var s = '';
+        for (var i = 0; i < 100; i++) s += '<i class="' + (i < right ? 'r' : i < right + otter ? 'o' : '') + '" style="--i:' + i + '"></i>';
+        return s;
+      }
+      card(el, 'Two classes, 100 test images each',
+        '<div class="vis">' +
+          '<div class="vis-g"><div class="dots" role="img" aria-label="Orange: 95 of 100 test images named correctly.">' + grid(95, 0) + '</div><p><b>Orange</b> 95 right</p></div>' +
+          '<div class="vis-g"><div class="dots" role="img" aria-label="Seal: 12 of 100 named correctly, 22 named otter.">' + grid(12, 22) + '</div><p><b>Seal</b> 12 right, 22 “otter”</p></div>' +
+          '<dl class="kv"><div><dt>right class, 10,000 test images</dt><dd>65.3%</dd></div><div><dt>right word in the top five</dt><dd>87.7%</dd></div><div><dt>unseen classes, all 3,049 words competing</dt><dd>2.3%</dd></div></dl>' +
+        '</div>' +
+        '<p class="legend"><span><i class="r"></i>named correctly</span><span><i class="o"></i>called “otter”</span><span><i></i>other mistake</span></p>',
+        'An orange’s colour and outline probably survive rescaling the 32×32 images better than a seal’s face does.');
+    };
+
+    R.sushi = function(el){
+      var D = {
+        3: [['Base MCTS', 32.6, 28.4, 36.7], ['MaxN', 31.9, 28.0, 36.0], ['Heuristic', 72.5, 68.6, 76.4], ['Heuristic + MaxN', 75.1, 71.2, 78.8]],
+        4: [['Base MCTS', 26.4, 22.5, 30.4], ['MaxN', 24.3, 20.6, 28.1], ['Heuristic', 60.4, 56.2, 64.7], ['Heuristic + MaxN', 58.9, 54.7, 63.2]]
+      };
+      card(el, 'Win share against baseline MCTS',
+        '<div class="ci" role="img">' + D[3].map(function(r){
+          return '<div class="ci-row"><span class="l">' + r[0] + '</span><span class="ci-tr"><span class="ci-bar"></span><span class="ci-dot"></span></span><span class="v"></span></div>';
+        }).join('') +
+        '<div class="ci-row ci-axis"><span></span><span class="ci-tr">' + [0, 25, 50, 75, 100].map(function(t){ return '<span style="left:' + t + '%">' + t + '%</span>'; }).join('') + '</span><span></span></div>' +
+        '<div class="ci-over"><span class="ci-ref"><span></span></span></div></div>',
+        'One agent against baseline MCTS opponents: 504 games per row, with 95% bootstrap intervals. The heuristic does the work; MaxN opponent modelling adds nothing consistent.',
+        tog('Players', [['3', '3 players'], ['4', '4 players']], '3'));
+      function show(n){
+        var rows = $$('.ci-row:not(.ci-axis)', el), ref = 100 / n;
+        D[n].forEach(function(r, i){
+          var row = rows[i];
+          $('.ci-bar', row).style.left = r[2] + '%';
+          $('.ci-bar', row).style.width = (r[3] - r[2]).toFixed(1) + '%';
+          $('.ci-dot', row).style.left = r[1] + '%';
+          $('.v', row).textContent = pc(r[1]);
+          row.classList.toggle('hi', r[0].indexOf('Heuristic') === 0);
+        });
+        $('.ci-ref', el).style.left = ref + '%';
+        $('.ci-ref span', el).textContent = 'equal share ' + Math.round(ref) + '%';
+        $('.ci', el).setAttribute('aria-label', n + '-player win share: ' + D[n].map(function(r){ return r[0] + ' ' + r[1] + '%'; }).join(', ') + '. An equal share is ' + Math.round(ref) + '%.');
+      }
+      show(3);
+      onTog(el, function(v){ show(+v); });
+    };
+
+    R.fashion = function(el){
+      var F = {"classes":["T-shirt","Trouser","Pullover","Dress","Coat","Sandal","Shirt","Sneaker","Bag","Ankle boot"],"recall":[82.2,95.8,70.2,85.7,84.2,92.4,61.7,93.8,96.1,95.5],"tiles":[{"as":"T-shirt","png":"iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAACE0lEQVR42l2QvWsUURTFz73vzexkd7I7m0n8IH7EIEEQUiixEAStLG1sLAUhhZWVf4P/go2NTUCIoI0otpGICGYjEUliIjF+rO7qZndmd95712I/ks0t7+Hc3zmXMJhnc2tHVTP6e62GQ3NlsV2tSbXi5LtZvQeAARAAQK97pp7Qxfn6wrv2mF/4c/stBuKr8zuKKPFM6Nq+FROls+i6FWZnfmiPrNbZitiMlL935MHA+Xy2lSALpZNnYxNmmyuUYgAKQO7Rbthy5eZmvFkRKjvnJlJ8+twNdfdnJx+HL7eXal4qlRcokmZzp5f4ekO1ypVqfHYni+r16Ol60betqa5440KGjo2T5eg01Y5N7Z4oFJuGp+8DGkg/BpPj2fHLJ6Pct+L05N5YrCewvbzQ73nuZnW+1EpHgga8II0fb71e3X8CgPb7vC2ohK2qXbr1pLtjACANpFq5/Jc13+nAleAzA9AAIA5oavFMmIm17msG49AXQQATVFoOWz5z99xABMAQgiZrFbHCASYEYIIb2VqKnHVwQ04CQOTsWMcoElXoleifh8ciJneqwaLc+GGmAsgF1oiweENMAjYsu3BrOXJKzAfIENMDLDcjSeAIZ3qRuqLDKDnmdiFIPUOYO8RMkOaMNBxlsJwfYlokKzO+z52OiOdPPtwv0cu68ashIiJ7/94cyAmABED56mjgA79XKn3Lf4u/43cwh0XvAAAAAElFTkSuQmCC"},{"as":"T-shirt","png":"iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAACP0lEQVR42l2Ry08TURSHf3eedJg+qHRqS8EW8EFUrNUQXzFKTFxojG4kMbpj4VKNO1cujX+BiTsfMTHGhYSYuBEJwVcUkCiIJiqtoglMcTql05l7r4uhlHo2JzlfvpzfuZcAAOECQ/Q2XliSHTkevPwejdV379lU2eZDDrc+5l+f94fEb2evjpe0XIcx2qP8srxw8sc+ABABAJuvPIob04s/lw8W3yrdnllqe5VfM4fHI9n7JwqIl2OVyDcWTMSq2Zr5hnLbDB+ZJYqqWYKU7hQcY/9DQACASXWCpXIj0afX2itSJKOYmiQsApAAYJDPmvpYyP1+mpDoTLTXoqJwfS1Q5pzl5T7NXUoNBSIJRZErqaUb9VPmi+a7kWxh+8uYeTJsSCR94EPNFPjSoPekr5UHDg8YX2K6lHl8C3U4eWqbtYV2jm2ciVMYIXoIwGpaCuy9UFWyI0e1Jk2nxnwCdQgAD4rOtFPy3N9hwSqgARLo8dJUqiOx0iq38OT/MJVzV9L5gsvtZnfX6lyofc0ed3mrGvuTpkWdLoT9E1dNjn7ZGJ8b3dEbTDZ5Wv86yMGxibUdsy8uP0fQJeJOX5H8lRyZIt2tFm1VYSBeN7wGGC+LZZ32NHNCGOtan5agZcGBGOKKTQGp2u6HrD1CRkGAEV2WPRBCN6zfCRgcDiQiE48QsK+NcIGpKoNLRIGIEJMA4TXIMfFXq9pMZpIrCIx8BjjqEIbqdfEq1YiAfPMwSAO8eebuYjoacswCCQ7c8eE/TXPdJrwqzkQAAAAASUVORK5CYII="},{"as":"T-shirt","png":"iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAACDUlEQVR42lWTO2tUURSFv73PuXcmM0mMmclLRiUSIWpI4aMRuyh2guAfsLFWBMHSws7W36Kk0UIsREQkiOKr0ETIcxzjPO7cc7bFHRPT7sX61l4btgMQAGbuZtON+vDZVgcUGczVMM4vzdebn09/OrTYfLn81tgziS3d/rm2qde+PZ9Zer3VmM7ePxIMB8DkrXfL5jorQzd3nm3ojzcfF/rfAAXgCjsxi+tbX2ez9d/WzyqdcwAeoHKudabaG6/m9r094UdyfzJrjDUpsFfntupHfaVSrW5vTtWGqqfS1Vr7y2Chx9u9iY3d1FBnfY29pNbR8LDIvLEbqicuSXf3967XP62eXTyW5jZTiCurvnr84+Zk9EoWceVX0Y0kl4uFPnyYv76weGdyNclBXTj64MnXF2929o5Amt2f+JJQ6Wb4I/c0wl5PyIh/NEiqIeSBWJgUwABC4pLEMnUSU5ztO1UEQiC2TT3JEPtYATHKJo6uE/J0ZJClgGFCMtVxIKi4/MR/IligcbgtRK/ipT93QBRlds18gSm1Zg46jUbwqGL0NIyXTWS/pzEGEkXTFHGMFj39gEBdnJcYFG95UkbifiYMB2c2YCWHi6L/zkfJUIfT6Fx/e7SY/cNKk5R+H4l4nwwdFLXU7vjoRcxKUPpfNEL912hod1GClA/VENv7BMBdmB1N8U4jrebTlkbgL9z+zSL7hwfjAAAAAElFTkSuQmCC"},{"as":"Coat","png":"iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAABp0lEQVR42m2Sy2oUURCG/6pz6Z6e2DMkoiSDwmgwopBNHsGFgls3mncQ3cS1CzcudCu+gqJv4DJIshFk4o0QIioKgQTHmaH7nD7lwjmaM1ibKv6PusEP/Iv7k0/vMvw3br6W99tHh496AE2lmPGmO6my3oe87Gw8jRpP862T3ydmXKH48fbBXzXCa1S2ldZzfqH960KcF+GKlQK2qXxXl6uQFPbI2FBZcm6oryKkcLEuAN+QltJdiQfpP8lyAyXOAwFNf+ba82gcmdxY9i58O53CNXhmVjDKZiHvp7AvStdsxAAQdSrdeXbY4hFbdlRroaW0c2FkyGlVOxY+lDMpnK+NZiIVLIyh5RTmknHwhVNa7GJ9Lt1phMgERqEA8vNpp5Cwp5CVlTcs3RQWgYM74WvFTWCodKweCXeIW77N3lGHw3G4fBQwVwKAGXHrZT4+bqAnr+SnPAcub8p+fe/SxcRdG6vDsAUAuLO7g6pM4ODul6+AIg0cfN66nfry+t7+s+npj2V91rUv5GF8awez1lzHQayXbsRH47/efhyQAMiawXjXNACA324WlUleObm1AAAAAElFTkSuQmCC"},{"as":"Coat","png":"iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAB+klEQVR42mWTz2sTURDHP/PebtpNGtM0tOBPRMGL9qAFLVJU8Cz0Uv8Bzx7Eowf/Dj2J3kSPeqiI+AeI4MFiayFSRdPU1GaTTbq7740H3aalc5wPM9+Z73sj/AuD5/H8GJ+WEPEcijuqr77qy0N5y/H7K9ptvf+wqfrkInY/jHik3fbGlm//arX0I1GhBZDyIu66WqOPStp9SroPirBWzdXHWdnmwyNfsEYABBAF9IdHgiDNs7MCo0ol4CrVarnsg6hW415Qr47meaiq2U6v32nu7MQ/e6q6fb1oiybEYVzRMI/yUmKGmMbq+f9t6yTO+7EwS+pjoSu7hreDo4XmPCpRapxk1mQ+Sbs2zesAAXCJweTEZN9Meef8RBRCZzRtDRe+e13ZTbK+hMMBt39P2T0HZ7Wnl+d0Y6vTirc215W3qs/2VTJ+EqdqFDFceANnCngET3MGAc1zH3BuGX9s5JCndwOLk8CLZ+4zWWX0KpappX6gihgj3KzAZAGFkp4IYlHNM5+Xtq+E5GEBHUF7EZwYDbyaITMDs7dnxm442/N5ljvRNB1wLQ4oHMrR0kJJM9XQlYypstCZ9gUUrLl199Tp8RIQ/1lbfdAUx55Dg+Tgb1S/XWh+a+v3g7DrmwXMJ6IGiBhjrTUisGGnC81kJVgGBYo7eL64DvAXwBbuV5BX130AAAAASUVORK5CYII="},{"as":"Pullover","png":"iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAB40lEQVR42k2RMWsVQRSFj3OcYZZZhrdkiUQeCDaBgFgFgjb5BYJ2FoK1P8gi1hYWdiIiCGohKa2ChQQCYkhI8LG8ZYc73MHi7a6e9uO7c+4dAIAFcPD+6P7To9cPvpS3+wab3AAA2IfL789eJHheuV8vf9w5/zxDUw78z3B69/FeO1x+/aht2u2PZ9McrGyHPuHRyRlDSMTWNwC4CQCEF4fG/T73O7WoMzVMAWAAIICF7DUq85o0UDSYYMxWraUWUTaDY0GOM6TEkFVU+85cU7KNvZthpTgUFxjoYnCi+9zsuXkzrZ7siVM0MUVZ3Xu+tpjbivfrs565CjhNi3zS1Zf/CoFLXkcFFFnKYo2tYM0II9G8MlURRRJK7d5UuatHaCT6T0s1RDJQaPtusZ0ns+Sm/ePg1ErlkIbQ3d6mGwt58SwAWCCWSMxaxI+m11ZBKrRkBwsHbmseYV3aYSFKqqydJTVK1MmE2lSgNIpkSRXf+1KNUJV9AEkSBISurzG19S4MHjQEFCCcXQedLuTQ9CAKHCoqHFAi3TRWUoUookqgGNpdGcDZvBjOLmNsthZGTI/VB3TzrwTQlWN4kIOiANCsdoSd8z2AhDlqOY2NvtmBwX+51S6mPQfiCmUmBrhgGgD8BdOZ1D56h9aaAAAAAElFTkSuQmCC"},{"as":"Pullover","png":"iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAACQ0lEQVR42k3SsYsUZxjH8e8+z7y8M+Nwm8l6y94uF5aEKIociFgGCaRKCNx/YJXSvyFinzJVimCdJo2pxEoPCYRIGqMeR2S5Cxwew+6Nszu88z5rseHI0374Fj94FGQNXPvs6x9Hx01kcPd7Rv4dAD0A2C/evP5pX6pZuZP8fH/8Sfb06AK/rQ8zfTn+aq9c/vno9FOa618+aMV6AN+d/TWsV/pu0UJyeVR73119PhNLgN0bD3N8ZDKlwRmONFTbM0OBRVrpRxLc2tp2TVz3/KXe+9svDAGycUgLLyrBBERRl9fDKSTA7uU6t0rnuIAEy8ETJwUIUHptbt09tW4za8VkakvKDebHnq1h6wQAcbo1kO3fb27wmz+yfOeHcdyEHfXhYi8/uCMIcLTU4eqo3/5X5tn8tkN+2ZSzpBkftK2qAeqiW9J+DoZAcnPhyicaE6IBUR0Pp1k1ShBI61DsWKYKUcCE5OkVc1WHQDz3qfgUMACMUqi0yRDon5hPg48SMCUisfVWrs7uIXCvaAZhGZyJA0wWVlb/jDTMEHAvbeLr3CJIBC0kpJM+zSMEHpRt352XKwxViHUe3KKJ6RcI7I/mYWBi5qNkGpTascopdhHYc76aukZMVQyimCUnWyqQQDvg34OCOkZHACPUtj2cDz0Cj99q96xM+64oy9w5V0iSvzrR4+sovO2KOx//1mveN9Wiabvlolmfx62jS7O/E0Da6mp7yP/vdGjhVwRQQkFyAQKEs/Nm80Pzlud0F2iA5nTwAfhi+Ii246LyAAAAAElFTkSuQmCC"},{"as":"Dress","png":"iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAABNklEQVR42m3SvU7DMBQF4HN9HSdumlJRtQNFLPwM8CaMTLwJT8HGo/AWjAwsSKiVCkUUpYiKkCb2ZQFayfZkn0/3yJINbK2rycPjtdqcabO9OZ8V3XKl3y7+Er3B09liOizNYPCfbJW8euoVI6OeY6gVE4mHIFIrrODFK4lNJs5rT5ophsq6JuM0TWK41MQZkY5ONrCklKCJYR+co9cyYrcdPU0Pi8ldzpHJ9GDetljL+0kExytxHWWzinZDPKu8Z2VQr49DHFaiG8C4aj/E3reo1oPF9UPs1sIsgPc6xHWVKECA1oXYGMNE5BRJiK0lJAk3zBH8sgzN8EgitaVNicgxChXi0mZGQ2Xo2AimmlmnnTqj8FXmxiQCSaA/QlwOp3m7Yz/LvTry42/tyxHum3x8ufhNfgCdWmgoOxER6gAAAABJRU5ErkJggg=="}]};
+      var items = F.classes.map(function(c, i){ return { l: c, w: F.recall[i] / 100, v: pc(F.recall[i]), hi: c === 'Shirt' }; })
+        .sort(function(a, b){ return b.w - a.w; });
+      card(el, 'Recall by class',
+        '<div class="two">' + hbars(items, { lw: '78px', label: 'Test recall by class: ' + items.map(function(d){ return d.l + ' ' + d.v; }).join(', ') + '.' }) +
+        '<div><p class="subh">Test shirts it read as something else</p><div class="tiles">' + F.tiles.map(function(t){
+          return '<figure><img src="data:image/png;base64,' + t.png + '" width="28" height="28" alt="A test-set shirt the network labelled ' + t.as + '"><figcaption>→ ' + t.as + '</figcaption></figure>';
+        }).join('') + '</div></div></div>',
+        'The final network’s test recall (85.8% overall). Shirts were the hardest class for every model; this one sent 159 test shirts to T-shirt, 108 to coat and 73 to pullover.');
+    };
+
+    R.golf = function(el){
+      card(el, 'Roadmap',
+        '<ol class="road"><li class="done"><b>Rules, rounds and handicap</b><span>built · Python, SQLite</span></li>' +
+        '<li><b>Learn from each player’s shots</b><span>next · XGBoost, Bayesian layer</span></li>' +
+        '<li><b>Swing feedback from video</b><span>later · MediaPipe pose</span></li></ol>',
+        'Version one picks a club from distance, wind, lie and skill level with fixed rules. Next, those rules give way to a model fitted to each player.');
+    };
+
+    R.spark = function(el){
+      var H = [12381602, 12863569, 11283547, 10898523, 10219895, 10811248, 12920381, 15021421, 16184762, 15517980, 14328207, 14874937,
+               17057448, 18029441, 18372712, 17429585, 16078730, 16545847, 16489444, 15801715, 14658948, 15871058, 13154243, 12217706];
+      var A = [['ATL', 'Atlanta', 61.38], ['ORD', 'Chicago', 38.66], ['LAX', 'Los Angeles', 37.18], ['DFW', 'Dallas', 35.52],
+               ['CDG', 'Paris', 32.44], ['LHR', 'London', 32.33], ['SIN', 'Singapore', 31.77], ['DEN', 'Denver', 31.02]];
+      var mx = Math.max.apply(null, H);
+      function hh(i){ return (i < 10 ? '0' : '') + i + ':00'; }
+      var V = {
+        gh: [vbars(H.map(function(v, i){
+                return { h: v / mx, v: v === mx ? (v / 1e6).toFixed(1) + 'M' : '', k: i % 6 ? '' : hh(i), hi: v === mx, t: hh(i) + ' UTC · ' + (v / 1e6).toFixed(1) + 'M commits' };
+              }), { cls: 'thin dim', bh: '110px', label: 'Commits by hour of day in UTC, from 10.2 million at 04:00 to 18.4 million at 14:00.' }),
+             'Commits pushed to GitHub by hour of day (UTC), 349 million in all. Busiest at 14:00, quietest at 04:00.'],
+        air: [hbars(A.map(function(a, i){ return { l: a[0] + ' ' + a[1], w: a[2] / A[0][2], v: a[2].toFixed(1), hi: i === 0 }; }),
+               { lw: '128px', label: 'Weighted PageRank: ' + A.map(function(a){ return a[0] + ' ' + a[2].toFixed(1); }).join(', ') + '.' }),
+              'The most central airports in the global route network, by weighted PageRank computed with GraphFrames.']
+      };
+      card(el, 'Two datasets, one cluster', '<div class="sp-view"></div>', '', tog('Dataset', [['gh', 'GitHub commits'], ['air', 'Airline routes']], 'gh'));
+      function show(k){ $('.sp-view', el).innerHTML = V[k][0]; $('.sp-cap', el).textContent = V[k][1]; replay(el); }
+      show('gh');
+      onTog(el, show);
+    };
+
+    R.football = function(el){
+      // The network and its probabilities, exactly as defined in the project.
+      var VAR = [['HS', 'Home strength', ['Strong', 'Average', 'Weak']], ['AS', 'Away strength', ['Strong', 'Average', 'Weak']],
+                 ['HA', 'Home advantage', ['High', 'Low']], ['KP', 'Key player', ['Available', 'Injured']],
+                 ['HP', 'Home form', ['Good', 'Poor']], ['AP', 'Away form', ['Good', 'Poor']]];
+      var PRI = { HS: [0.3, 0.5, 0.2], AS: [0.3, 0.5, 0.2], HA: [0.7, 0.3], KP: [0.85, 0.15] };
+      var HP = { Strong: [0.75, 0.25], Average: [0.55, 0.45], Weak: [0.30, 0.70] };
+      var AP = { Strong: [0.70, 0.30], Average: [0.50, 0.50], Weak: [0.25, 0.75] };
+      var LOW = { Strong: { Strong: 0.45, Average: 0.50, Weak: 0.55 }, Average: { Strong: 0.55, Average: 0.65, Weak: 0.65 }, Weak: { Strong: 0.60, Average: 0.70, Weak: 0.75 } };
+      var SC = { HS: { Strong: 1.5, Average: 0, Weak: -1.5 }, AS: { Strong: -1.5, Average: 0, Weak: 1.5 }, HA: { High: 0.6, Low: 0 },
+                 HP: { Good: 0.5, Poor: -0.3 }, AP: { Good: -0.5, Poor: 0.3 }, KP: { Available: 0.2, Injured: -0.7 } };
+      var ev = {};
+      function infer(){
+        var r = [0, 0, 0], hi = 0, Z = 0, S3 = VAR[0][2], G = ['Good', 'Poor'];
+        S3.forEach(function(hs, a){ S3.forEach(function(as, b){ VAR[2][2].forEach(function(ha, c){ VAR[3][2].forEach(function(kp, d){
+          G.forEach(function(hp, e){ G.forEach(function(ap, f){
+            var x = { HS: hs, AS: as, HA: ha, KP: kp, HP: hp, AP: ap };
+            for (var k in ev) if (x[k] !== ev[k]) return;
+            var p = PRI.HS[a] * PRI.AS[b] * PRI.HA[c] * PRI.KP[d] * HP[hs][e] * AP[as][f];
+            var s = SC.HS[hs] + SC.AS[as] + SC.HA[ha] + SC.HP[hp] + SC.AP[ap] + SC.KP[kp];
+            var z = [s, 0.4 - 0.15 * Math.abs(s), -s], m = Math.max(z[0], z[1], z[2]);
+            var w = z.map(function(v){ return Math.exp(v - m); }), t = w[0] + w[1] + w[2];
+            r[0] += p * w[0] / t; r[1] += p * w[1] / t; r[2] += p * w[2] / t;
+            hi += p * (1 - LOW[hs][as]); Z += p;
+          }); });
+        }); }); }); });
+        return { r: r.map(function(v){ return v / Z; }), hi: hi / Z };
+      }
+      var zero = function(l){ return { l: l, w: 0, v: '' }; };
+      card(el, 'Ask the network',
+        '<div class="bn"><div>' + VAR.map(function(v){
+          return '<div class="bn-q"><span class="l">' + v[1] + '</span><div class="chips" role="group" aria-label="' + v[1] + '" data-k="' + v[0] + '">' +
+            ['Any'].concat(v[2]).map(function(s){ return '<button type="button" data-s="' + s + '" aria-pressed="' + (s === 'Any') + '">' + s + '</button>'; }).join('') + '</div></div>';
+        }).join('') + '</div>' +
+        '<div class="bn-out" aria-live="polite">' + hbars([zero('Home win'), zero('Draw'), zero('Away win')], { label: 'Predicted result' }) +
+        hbars([zero('High-scoring')], { label: 'Chance of a high-scoring game' }) + '</div></div>',
+        'Set what you know and the network updates by exact inference. Its probabilities were set by hand rather than fitted to match data, so it shows the reasoning, not a forecast.');
+      function update(){
+        var q = infer(), vals = q.r.concat([q.hi]), top = Math.max(q.r[0], q.r[1], q.r[2]);
+        $$('.bn-out .hb', el).forEach(function(b, i){
+          $('i', b).style.width = (vals[i] * 100).toFixed(1) + '%';
+          $('.v', b).textContent = Math.round(vals[i] * 100) + '%';
+          b.classList.toggle('hi', i < 3 && vals[i] === top);
+        });
+      }
+      $$('.chips', el).forEach(function(g){
+        var bs = $$('button', g);
+        bs.forEach(function(btn){ btn.addEventListener('click', function(){
+          bs.forEach(function(x){ x.setAttribute('aria-pressed', x === btn); });
+          var s = btn.getAttribute('data-s'), k = g.getAttribute('data-k');
+          if (s === 'Any') delete ev[k]; else ev[k] = s;
+          update();
+        }); });
+      });
+      update();
+    };
+
+    R.cnp = function(el){
+      var M = [[2, 0.2004], [4, 0.1507], [8, 0.2371]];
+      var C = [[1, -0.215, 0.871, -0.010], [-0.215, 1, -0.201, -0.293], [0.871, -0.201, 1, 0.248], [-0.010, -0.293, 0.248, 1]];
+      function f(v){ return (v < 0 ? '−' : '') + Math.abs(v).toFixed(2).replace(/^0/, ''); }
+      var hm = '<div class="hm" role="img" aria-label="Latent correlations. The largest is 0.87, between r1 and r3; the rest are between 0.01 and 0.29 in size."><span></span>' +
+        [1, 2, 3, 4].map(function(j){ return '<span>r' + j + '</span>'; }).join('') +
+        C.map(function(row, i){
+          return '<span>r' + (i + 1) + '</span>' + row.map(function(v, j){
+            var a = Math.abs(v);
+            return '<span class="c' + (a > 0.5 ? ' d' : '') + '" style="--p:' + Math.round(a * 100) + '%" title="r' + (i + 1) + ' and r' + (j + 1) + ': ' + v.toFixed(3) + '">' + (i === j ? '1' : f(v)) + '</span>';
+          }).join('');
+        }).join('') + '</div>';
+      card(el, 'Latent size',
+        '<div class="two"><div><p class="subh">Test MSE by latent size</p>' +
+        vbars(M.map(function(m){ return { h: m[1] / 0.25, v: m[1].toFixed(3), k: m[0] + '-d', hi: m[0] === 4 }; }), { cls: 'dim', label: 'Mean test error: 0.200 with 2 latent dimensions, 0.151 with 4 and 0.237 with 8.' }) +
+        '</div><div><p class="subh">Latent correlations, 4-d model</p>' + hm + '</div></div>',
+        'Four dimensions fit best, matching the four factors behind the data. But r1 and r3 move together (0.87), so the model did not give each factor a dimension of its own.');
+    };
+
+    R.appsec = function(el){
+      var FP = [0x80, 0x9f, 0x1e, 0x3a, 0xfc, 0x7f, 0, 0], RET = [0xa9, 0x51, 0x55, 0x55, 0x55, 0x55, 0, 0];
+      var cells = '';
+      for (var i = 0; i < 16; i++) cells += '<span></span>';
+      card(el, 'Overflow a buffer',
+        '<label class="bo-in"><span>Input copied into <code>char buf[16]</code> with no length check</span><input type="text" maxlength="40" spellcheck="false" autocomplete="off" value="hello"></label>' +
+        '<div class="mem" aria-hidden="true">' + cells + '</div><div class="memlab"><span class="full">buf[16]</span></div>' +
+        '<div class="mem" aria-hidden="true">' + cells + '</div><div class="memlab"><span>saved frame pointer</span><span>return address</span></div>' +
+        '<p class="bo-st" aria-live="polite"></p>',
+        'An illustration, not a captured exploit: one x86-64 stack frame with no stack canary, as when <code>strcpy</code> copies input it never measured. The addresses are made up.',
+        '<button class="sp-btn" type="button">Overflow it</button>');
+      var input = $('input', el), mem = $$('.mem span', el), st = $('.bo-st', el);
+      function hx(b){ return ('0' + b.toString(16)).slice(-2); }
+      function orig(i){ return i < 16 ? '··' : hx(i < 24 ? FP[i - 16] : RET[i - 24]); }
+      function upd(){
+        var s = input.value, n = s.length, ret = [];
+        mem.forEach(function(c, i){
+          if (i < n){ c.textContent = s[i] === ' ' ? '␣' : s[i]; c.className = i < 16 ? 'w' : 'x'; }
+          else if (i === n){ c.textContent = '00'; c.className = i < 16 ? 'z' : 'z x'; }
+          else { c.textContent = orig(i); c.className = ''; }
+        });
+        for (var j = 24; j < 32; j++) ret.push(j < n ? Math.min(s.charCodeAt(j), 255) : j === n ? 0 : RET[j - 24]);
+        if (n < 16) st.innerHTML = '<b>Fits.</b> ' + n + ' character' + (n === 1 ? '' : 's') + ' plus the terminating zero byte.';
+        else if (n < 24) st.innerHTML = '<b>Overflowed.</b> The input has run past the buffer and corrupted the saved frame pointer.';
+        else st.innerHTML = '<b>Return address overwritten.</b> When the function returns, the CPU jumps to <code>0x' + ret.reverse().map(hx).join('') + '</code>.';
+      }
+      input.addEventListener('input', upd);
+      $('.sp-btn', el).addEventListener('click', function(){ input.value = 'AAAAAAAAAAAAAAAAAAAAAAAABBBBBB'; upd(); });
+      upd();
+    };
+
+    specs.forEach(function(el){ var f = R[el.getAttribute('data-spec')]; if (f) f(el); });
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); so.unobserve(en.target); } });
+    }, { threshold: 0.25 });
+    specs.forEach(function(el){ so.observe(el); });
+  })();
 
   /* Toast + copy */
   var toastEl = $('#toast'), toastT;
